@@ -1,0 +1,70 @@
+data_dir: data/data_hydro
+catchments:
+- A3301010
+- A6731220
+input_modes:
+- past_runoff
+methods:
+- proposed_beta0
+- proposed_beta05
+seeds:
+- 0
+loss_subsets:
+- all
+active_terms:
+- nll
+- spread
+c: 0.01
+seq_len: 365
+horizon: 30
+train_end: '2007-12-31'
+val_end: '2009-12-31'
+test_end: '2012-12-31'
+model:
+  hidden_size: 128
+  hidden_layers_output: 128
+  sigma_floor: 0.001
+  use_future_forcing: true
+training:
+  batch_size: 64
+  lr: 0.001
+  min_lr: 1.0e-05
+  weight_decay: 0.0
+  grad_clip: 1.0
+  max_epochs: 100
+  patience: 15
+  num_workers: 0
+  torch_num_threads: 1
+  trace_every_n_steps: 1
+  tensorboard: true
+  tensorboard_every_n_steps: 1
+  num_eval_samples: 200
+  eval_seed: 0
+reweighting:
+  temperature: 2.0
+  window_length: 100
+  warmup_windows: 1
+  eps: 1.0e-08
+sensitivity:
+  temperatures:
+  - 0.1
+  - 0.5
+  - 2.0
+  window_lengths:
+  - 50
+  - 100
+  - 200
+  methods:
+  - proposed_beta0
+  - proposed_beta05
+  seed: 0
+experiments:
+  results_dir: results_30d_future_forcing_seed0
+  sign_stress:
+    pilot_seed: 0
+    pilot_window_length: 100
+    margin_fraction: 0.5
+  climatology:
+    n_samples: 200
+    seed: 0
+results_dir: results_30d_future_forcing_seed0

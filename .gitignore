@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Data and generated outputs are not part of the repository.
+data/
+results*/
+paper/figures/
+slurm_outputs/
+*.ckpt
+*.pt
+*.pth
+*.npz
+*.log
+*.out
+*.err
